@@ -1135,3 +1135,10 @@ pre.err-raw {
   outline: none;
 }
 .share-url:focus { border-color: var(--pass); }
+
+.doc-link {
+  color: var(--pass);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.14s var(--ease);
+}
+.doc-link:hover { border-bottom-color: var(--pass); }

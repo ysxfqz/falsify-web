@@ -834,6 +834,8 @@ function renderEntry() {
       <span>${server ? '127.0.0.1 · 不联网' : '全部计算在本页完成 · 不联网'}</span>
     </div>
 
+    <p class="intake-note">不知道要准备哪些文件、每列什么意思？<a class="doc-link" href="https://github.com/ysxfqz/falsify-web/blob/main/FORMAT.md" target="_blank" rel="noopener">输入格式说明 →</a></p>
+
     <p class="intake-note">已经有卡了？直接把 <span class="mono">report_card.json</span> 拖进来即可回放。想先用 CLI 生成一张：<span class="mono">./run.sh falsify.py run &lt;目录&gt; --json &gt; card.json</span>。</p>
   </section></div>`;
 

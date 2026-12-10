@@ -98,6 +98,7 @@ python3 serve.py      # → http://127.0.0.1:8765
 
 | 文件 | 作用 |
 |---|---|
+| `FORMAT.md` | 输入格式说明：四类文件的每一列、spec 字段、最小例子、常见错误 |
 | `index.html` | 外壳 + Pyodide 镜像配置 |
 | `app.js` | 渲染、校验、上传流程、分享链接 |
 | `engine.js` | Pyodide 加载与运行（浏览器内引擎） |
