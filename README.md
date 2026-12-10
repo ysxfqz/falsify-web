@@ -1,5 +1,7 @@
 # falsify · 报告卡
 
+> 在线版：https://ysxfqz.github.io/falsify-web/
+
 把回测产出交给 `falsify`，拿到一张「证据链成不成立」的报告卡。
 
 **纯静态站点**：没有服务器、没有数据库、没有构建链。计算发生在**你的浏览器里**——`falsify.py` 被编译成 WebAssembly 在本页跑，文件不上传、不需要账号。三个文件拖到 GitHub Pages 就能给所有人用。
