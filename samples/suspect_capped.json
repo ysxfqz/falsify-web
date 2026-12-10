@@ -1,0 +1,329 @@
+{
+  "version": "0.1.0",
+  "dir": "basket12",
+  "verdict": "存疑",
+  "capped": true,
+  "cap_reason": "TP-04",
+  "vetoes": [],
+  "warnings": [
+    {
+      "code": "ST-01",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "warn",
+      "message": "夏普 0.644，t=2.88，19.97 年",
+      "detail": {
+        "sharpe": 0.6443816512320905,
+        "t": 2.879474329934339,
+        "years": 19.96825396825397
+      }
+    },
+    {
+      "code": "ST-02",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "warn",
+      "message": "要检出该差异需 9.6 年",
+      "detail": {
+        "years_to_detect": 9.633268397358538
+      }
+    }
+  ],
+  "skips": [
+    {
+      "code": "TP-04",
+      "layer": "时点层",
+      "severity": "hard",
+      "status": "skip",
+      "message": "声明非 PIT 且已披露，但池子仍不可复现（判定封顶）",
+      "detail": {
+        "pit": false,
+        "disclosed": true
+      }
+    },
+    {
+      "code": "ST-04",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "skip",
+      "message": "契约无 factor 输入，IC sweep 跳过",
+      "detail": null
+    }
+  ],
+  "inputs": {
+    "capital": 1000000.0,
+    "capital_inferred": false
+  },
+  "stats": {
+    "sharpe": 0.6443816512320905,
+    "t": 2.879474329934339,
+    "years": 19.96825396825397,
+    "years_to_detect": 9.633268397358538
+  },
+  "checks": [
+    {
+      "code": "DT-01",
+      "layer": "数据层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "口径显式：basis=raw，adj_close=True",
+      "detail": null
+    },
+    {
+      "code": "DT-02",
+      "layer": "数据层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "无 ≥100× 跳变",
+      "detail": null
+    },
+    {
+      "code": "DT-03",
+      "layer": "数据层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "12 个标的，最大未解释单日跳变 0.0001%（JPM @ 2005-02-10）；930 处除息台阶已按 dividend 列核对",
+      "detail": {
+        "tickers": {
+          "AAPL": {
+            "first": 0.8368337161033621,
+            "last": 0.9920415074102495,
+            "max_jump": 1.1218321986916635e-06,
+            "explained_steps": 50
+          },
+          "CAT": {
+            "first": 0.5891274105052933,
+            "last": 0.9768168710089169,
+            "max_jump": 1.1368867005590033e-06,
+            "explained_steps": 80
+          },
+          "CVX": {
+            "first": 0.4339151307683664,
+            "last": 0.9220774586556655,
+            "max_jump": 1.0519045701151697e-06,
+            "explained_steps": 80
+          },
+          "HD": {
+            "first": 0.5837498671261554,
+            "last": 0.9486984742467546,
+            "max_jump": 9.88940653146031e-07,
+            "explained_steps": 80
+          },
+          "JNJ": {
+            "first": 0.537636809020917,
+            "last": 0.950200341971938,
+            "max_jump": 1.0702111993277086e-06,
+            "explained_steps": 80
+          },
+          "JPM": {
+            "first": 0.560568669535886,
+            "last": 0.9607657976841565,
+            "max_jump": 1.2167638203663955e-06,
+            "explained_steps": 80
+          },
+          "KO": {
+            "first": 0.5174257921032324,
+            "last": 0.9475710101496836,
+            "max_jump": 9.81105419350925e-07,
+            "explained_steps": 80
+          },
+          "MSFT": {
+            "first": 0.6832081491076243,
+            "last": 0.9845173430604982,
+            "max_jump": 1.1899101153289848e-06,
+            "explained_steps": 80
+          },
+          "PG": {
+            "first": 0.5438893753420627,
+            "last": 0.9467791802884163,
+            "max_jump": 1.135568671539744e-06,
+            "explained_steps": 80
+          },
+          "VZ": {
+            "first": 0.32372409023601795,
+            "last": 0.877210251470037,
+            "max_jump": 1.1715811654156028e-06,
+            "explained_steps": 80
+          },
+          "WMT": {
+            "first": 0.6545480134583682,
+            "last": 0.9842509366453118,
+            "max_jump": 1.0058062595019734e-06,
+            "explained_steps": 80
+          },
+          "XOM": {
+            "first": 0.48380688056356497,
+            "last": 0.9396967182477365,
+            "max_jump": 1.0474059503051691e-06,
+            "explained_steps": 80
+          }
+        },
+        "worst_jump": {
+          "ticker": "JPM",
+          "date": "2005-02-10",
+          "jump": 1.2167638203663955e-06
+        },
+        "explained_steps": 930
+      }
+    },
+    {
+      "code": "DT-04",
+      "layer": "数据层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "杠杆显式声明 1",
+      "detail": null
+    },
+    {
+      "code": "DT-05",
+      "layer": "数据层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "复权因子连续，无未解释的拼接断点（930 处除息台阶已核对）",
+      "detail": {
+        "explained_steps": 930
+      }
+    },
+    {
+      "code": "DT-06",
+      "layer": "数据层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "无僵死序列",
+      "detail": null
+    },
+    {
+      "code": "AC-01",
+      "layer": "会计层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "全程现金非负",
+      "detail": null
+    },
+    {
+      "code": "AC-02",
+      "layer": "会计层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "两段式净值恒等成立",
+      "detail": null
+    },
+    {
+      "code": "AC-03",
+      "layer": "会计层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "独立复算一致（最大偏差 3.32e-10）",
+      "detail": null
+    },
+    {
+      "code": "AC-04a",
+      "layer": "会计层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "未测分支已锁死",
+      "detail": null
+    },
+    {
+      "code": "AC-04b",
+      "layer": "会计层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "成本对账一致（声明 5.0bp，实测折算 5.00bp）",
+      "detail": {
+        "declared_bp": 5.0,
+        "measured_bp": 5.0,
+        "total_dev": 0.0
+      }
+    },
+    {
+      "code": "TP-01",
+      "layer": "时点层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "信号 T(close) → 成交 T+1(open) 无同 bar",
+      "detail": null
+    },
+    {
+      "code": "TP-02",
+      "layer": "时点层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "买入持有声明与成交一致",
+      "detail": null
+    },
+    {
+      "code": "TP-03",
+      "layer": "时点层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "财报按 filed 对齐",
+      "detail": null
+    },
+    {
+      "code": "TP-04",
+      "layer": "时点层",
+      "severity": "hard",
+      "status": "skip",
+      "message": "声明非 PIT 且已披露，但池子仍不可复现（判定封顶）",
+      "detail": {
+        "pit": false,
+        "disclosed": true
+      }
+    },
+    {
+      "code": "EC-01",
+      "layer": "经济层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "两表一致（差 t=-0.03）",
+      "detail": null
+    },
+    {
+      "code": "ST-01",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "warn",
+      "message": "夏普 0.644，t=2.88，19.97 年",
+      "detail": {
+        "sharpe": 0.6443816512320905,
+        "t": 2.879474329934339,
+        "years": 19.96825396825397
+      }
+    },
+    {
+      "code": "ST-02",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "warn",
+      "message": "要检出该差异需 9.6 年",
+      "detail": {
+        "years_to_detect": 9.633268397358538
+      }
+    },
+    {
+      "code": "ST-03",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "pass",
+      "message": "参数组合 1 组，无需抬阈值",
+      "detail": null
+    },
+    {
+      "code": "ST-04",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "skip",
+      "message": "契约无 factor 输入，IC sweep 跳过",
+      "detail": null
+    },
+    {
+      "code": "ST-05",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "pass",
+      "message": "样本 20.0 年，够 3 年",
+      "detail": null
+    }
+  ]
+}

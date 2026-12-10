@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>falsify · 报告卡</title>
+<meta name="description" content="回测证伪器的报告卡：三态判定、21 条检查与封顶原因。" />
+<meta name="color-scheme" content="dark" />
+<!-- 想换镜像就改这里；末尾必须带 /full/ -->
+<meta name="pyodide-url" content="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#report">跳到报告</a>
+
+<header class="topbar">
+  <div class="top-left">
+    <span class="wordmark">falsify</span>
+    <span class="top-version mono" id="top-version">0.1.0</span>
+    <span class="top-rule" aria-hidden="true"></span>
+    <span class="top-title">报告卡</span>
+  </div>
+  <div class="top-right">
+    <span class="mode-note" id="mode-note" hidden></span>
+    <span class="top-meta mono" id="top-meta">2026-12-09 快照</span>
+  </div>
+</header>
+
+<div class="app">
+  <nav class="rail" id="rail" aria-label="样本切换"></nav>
+  <main class="main" id="report" tabindex="-1">
+    <div class="boot" id="boot">读取报告卡…</div>
+  </main>
+</div>
+
+<div class="dropzone" id="dropzone" hidden>
+  <div class="dropzone-inner">
+    <p>松开以载入</p>
+    <p class="mono">回测文件夹 · zip · report_card.json</p>
+  </div>
+</div>
+
+<script src="samples/embedded.js"></script>
+<script src="py/falsify.embed.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

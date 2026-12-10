@@ -1,0 +1,299 @@
+{
+  "version": "0.1.0",
+  "dir": "div_factor_unexplained",
+  "verdict": "不成立",
+  "capped": false,
+  "cap_reason": null,
+  "vetoes": [
+    {
+      "code": "DT-03",
+      "layer": "数据层",
+      "severity": "hard",
+      "status": "veto",
+      "message": "复权因子单日跳变 2.6% > 2%，且无法由 dividend 列解释（拼接或口径混用）",
+      "detail": {
+        "ticker": "AAA",
+        "date": "2016-02-26",
+        "jump": 0.02564102564102555,
+        "explained_steps": 0
+      }
+    },
+    {
+      "code": "DT-05",
+      "layer": "数据层",
+      "severity": "hard",
+      "status": "veto",
+      "message": "3 处复权因子跳变 >1%，且无除息记录可解释（疑似跨源拼接断点）",
+      "detail": {
+        "hits": [
+          {
+            "ticker": "AAA",
+            "date": "2016-02-26",
+            "factor_jump": 0.0256
+          },
+          {
+            "ticker": "AAA",
+            "date": "2017-09-08",
+            "factor_jump": 0.0225
+          },
+          {
+            "ticker": "AAA",
+            "date": "2018-11-02",
+            "factor_jump": 0.0152
+          }
+        ],
+        "n": 3,
+        "explained_steps": 0
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "code": "ST-01",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "warn",
+      "message": "夏普 -1.939，t=-4.40，5.15 年",
+      "detail": {
+        "sharpe": -1.9385684614052043,
+        "t": -4.401345364186806,
+        "years": 5.154761904761905
+      }
+    },
+    {
+      "code": "ST-02",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "warn",
+      "message": "要检出该差异需 1.1 年",
+      "detail": {
+        "years_to_detect": 1.0643824509628659
+      }
+    }
+  ],
+  "skips": [
+    {
+      "code": "ST-04",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "skip",
+      "message": "契约无 factor 输入，IC sweep 跳过",
+      "detail": null
+    }
+  ],
+  "inputs": {
+    "capital": 1000000.0,
+    "capital_inferred": false
+  },
+  "stats": {
+    "sharpe": -1.9385684614052043,
+    "t": -4.401345364186806,
+    "years": 5.154761904761905,
+    "years_to_detect": 1.0643824509628659
+  },
+  "checks": [
+    {
+      "code": "DT-01",
+      "layer": "数据层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "口径显式：basis=raw，adj_close=True",
+      "detail": null
+    },
+    {
+      "code": "DT-02",
+      "layer": "数据层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "无 ≥100× 跳变",
+      "detail": null
+    },
+    {
+      "code": "DT-03",
+      "layer": "数据层",
+      "severity": "hard",
+      "status": "veto",
+      "message": "复权因子单日跳变 2.6% > 2%，且无法由 dividend 列解释（拼接或口径混用）",
+      "detail": {
+        "ticker": "AAA",
+        "date": "2016-02-26",
+        "jump": 0.02564102564102555,
+        "explained_steps": 0
+      }
+    },
+    {
+      "code": "DT-04",
+      "layer": "数据层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "杠杆显式声明 1",
+      "detail": null
+    },
+    {
+      "code": "DT-05",
+      "layer": "数据层",
+      "severity": "hard",
+      "status": "veto",
+      "message": "3 处复权因子跳变 >1%，且无除息记录可解释（疑似跨源拼接断点）",
+      "detail": {
+        "hits": [
+          {
+            "ticker": "AAA",
+            "date": "2016-02-26",
+            "factor_jump": 0.0256
+          },
+          {
+            "ticker": "AAA",
+            "date": "2017-09-08",
+            "factor_jump": 0.0225
+          },
+          {
+            "ticker": "AAA",
+            "date": "2018-11-02",
+            "factor_jump": 0.0152
+          }
+        ],
+        "n": 3,
+        "explained_steps": 0
+      }
+    },
+    {
+      "code": "DT-06",
+      "layer": "数据层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "无僵死序列",
+      "detail": null
+    },
+    {
+      "code": "AC-01",
+      "layer": "会计层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "全程现金非负",
+      "detail": null
+    },
+    {
+      "code": "AC-02",
+      "layer": "会计层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "两段式净值恒等成立",
+      "detail": null
+    },
+    {
+      "code": "AC-03",
+      "layer": "会计层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "独立复算一致（最大偏差 2.22e-16）",
+      "detail": null
+    },
+    {
+      "code": "AC-04a",
+      "layer": "会计层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "未测分支已锁死",
+      "detail": null
+    },
+    {
+      "code": "AC-04b",
+      "layer": "会计层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "成本对账一致（声明 5.0bp，实测折算 5.00bp）",
+      "detail": {
+        "declared_bp": 5.0,
+        "measured_bp": 5.0,
+        "total_dev": 0.0
+      }
+    },
+    {
+      "code": "TP-01",
+      "layer": "时点层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "信号 T(close) → 成交 T+1(open) 无同 bar",
+      "detail": null
+    },
+    {
+      "code": "TP-02",
+      "layer": "时点层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "买入持有声明与成交一致",
+      "detail": null
+    },
+    {
+      "code": "TP-03",
+      "layer": "时点层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "财报按 filed 对齐",
+      "detail": null
+    },
+    {
+      "code": "TP-04",
+      "layer": "时点层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "声明 PIT，未检出回溯矛盾",
+      "detail": null
+    },
+    {
+      "code": "EC-01",
+      "layer": "经济层",
+      "severity": "hard",
+      "status": "pass",
+      "message": "两表一致（差 t=0.00）",
+      "detail": null
+    },
+    {
+      "code": "ST-01",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "warn",
+      "message": "夏普 -1.939，t=-4.40，5.15 年",
+      "detail": {
+        "sharpe": -1.9385684614052043,
+        "t": -4.401345364186806,
+        "years": 5.154761904761905
+      }
+    },
+    {
+      "code": "ST-02",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "warn",
+      "message": "要检出该差异需 1.1 年",
+      "detail": {
+        "years_to_detect": 1.0643824509628659
+      }
+    },
+    {
+      "code": "ST-03",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "pass",
+      "message": "参数组合 1 组，无需抬阈值",
+      "detail": null
+    },
+    {
+      "code": "ST-04",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "skip",
+      "message": "契约无 factor 输入，IC sweep 跳过",
+      "detail": null
+    },
+    {
+      "code": "ST-05",
+      "layer": "统计层",
+      "severity": "warn",
+      "status": "pass",
+      "message": "样本 5.2 年，够 3 年",
+      "detail": null
+    }
+  ]
+}

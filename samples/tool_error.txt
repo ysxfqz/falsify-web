@@ -1,0 +1,1 @@
+工具自身出错：PermissionError: 无法写入报告卡（目录只读，--json 模式可绕过）

@@ -1,0 +1,51 @@
+{
+  "note": "四份真实 payload，全部由 falsify.py run --json 生成，未经手工编辑。字段含义见 notes/handoff-frontend.md。",
+  "generated_at": "2026-12-09",
+  "samples": [
+    {
+      "file": "ok.json",
+      "state": "成立",
+      "exit_code": 0,
+      "capped": false,
+      "cap_reason": null,
+      "source": "~/falsify-accept/spy_bh（SPY 2005-2024 raw 空间买入持有）",
+      "ui_hint": "通过态：零 veto、零硬 skip。注意 warnings 非空（夏普/t 值只是警告，不代表不合格）。"
+    },
+    {
+      "file": "suspect_capped.json",
+      "state": "存疑",
+      "exit_code": 0,
+      "capped": true,
+      "cap_reason": "TP-04",
+      "source": "~/falsify-accept/basket12（12 票等权，非 PIT 池）",
+      "ui_hint": "封顶态：无 veto，但有一条硬 skip 把判定压在存疑。页面上要把 cap_reason 单独高亮，它比 verdict 更能说明问题。"
+    },
+    {
+      "file": "suspect_skip.json",
+      "state": "存疑",
+      "exit_code": 0,
+      "capped": true,
+      "cap_reason": "AC-02",
+      "source": "tests/fixtures/negative/ac02_partial_open（某标的缺 open 列）",
+      "ui_hint": "缺输入态：会计层被跳过。区别于 ok.json 的 warn-skip（ST-04），这个是 hard skip，会封顶。"
+    },
+    {
+      "file": "reject_vetoes.json",
+      "state": "不成立",
+      "exit_code": 1,
+      "capped": false,
+      "cap_reason": null,
+      "source": "tests/fixtures/negative/div_factor_unexplained（除息台阶无申报）",
+      "ui_hint": "否决态：vetoes 非空。capped 恒为 false——有 veto 时封顶没有意义，别把两个概念混在一起显示。"
+    },
+    {
+      "file": "error_no_payload.txt",
+      "state": "输入不可解析",
+      "exit_code": 2,
+      "capped": null,
+      "cap_reason": null,
+      "source": "prices/ 目录为空",
+      "ui_hint": "错误态：没有 JSON，只有一行纯文本（stderr）。前端要单独处理这类返回，别去 JSON.parse 它。"
+    }
+  ]
+}
