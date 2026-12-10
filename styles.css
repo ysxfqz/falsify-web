@@ -861,7 +861,7 @@ pre.err-raw {
   .rail::-webkit-scrollbar { display: none; }
   .rail-head, .rail-foot, .rail-sep { display: none; }
   .sample { min-width: 210px; border-color: var(--line); }
-  .rail-upload { width: auto; flex: none; min-width: 104px; justify-content: center; white-space: nowrap; }
+  .rail .rail-upload { width: auto; flex: none; min-width: 104px; justify-content: center; white-space: nowrap; }
   .rail { mask-image: linear-gradient(to right, #000 92%, transparent 100%); }
   .verdict-row { gap: 16px; }
   .verdict { font-size: 38px; }
